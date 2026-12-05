@@ -14,6 +14,12 @@ export default function Header() {
           <a data-testid="header-store-link" href="/">
             Cửa hàng
           </a>
+          <Link data-testid="header-compare-link" to="/compare">
+            So sánh
+          </Link>
+          <Link data-testid="header-lookup-link" to="/lookup">
+            Tra cứu
+          </Link>
           <a data-testid="header-admin-link" href="/admin/products">
             Quản lý
           </a>

@@ -100,6 +100,26 @@ export async function saveProduct(p: Product): Promise<string> {
   return res.id;
 }
 
+export async function deleteProduct(id: string): Promise<void> {
+  await json(await fetch(`/api/products/${id}`, { method: "DELETE" }));
+}
+
+export interface Overview {
+  revenue: number;
+  order_count: number;
+  low_stock: Product[];
+}
+
+export async function adminOverview(): Promise<Overview> {
+  return json<Overview>(await fetch("/api/admin/overview"));
+}
+
+export async function lookupOrders(phone: string): Promise<OrderSummary[]> {
+  return json<OrderSummary[]>(
+    await fetch(`/api/orders/lookup?phone=${encodeURIComponent(phone)}`)
+  );
+}
+
 export async function listImages(): Promise<string[]> {
   return json<string[]>(await fetch("/api/images"));
 }

@@ -29,7 +29,7 @@ def db_path() -> Path:
 
 
 engine = create_engine(
-    f"sqlite:///{db_path()}",
+    f"sqlite:///{db_path().as_posix()}",
     connect_args={"check_same_thread": False},
 )
 

@@ -39,20 +39,21 @@ This is a local environment workaround only; nothing in the committed code depen
 
 ## Verification
 
-Final run on 2026-12-05 11:09: **43/43 tests passed** (Vitest 13, pytest 28 with 5 non-blocking warnings, Playwright 2), `npm test` exit code 0. All 8 success criteria in `docs/requirements.md` are met; the evidence per criterion is in `agentworks-docs/deliver/build-and-verify/build-and-verify-summary.md`.
+Final run: **53/53 tests passed** (TypeScript check exit 0, Vitest 13, pytest 38, Playwright 2), `npm test` exit 0. All 8 success criteria in `docs/requirements.md` are met; the evidence per criterion is in `agentworks-docs/deliver/build-and-verify/build-and-verify-summary.md`.
 
 ## Extras built
+
+All 8 extras from `docs/requirements.md` are delivered:
 
 1. Sort products by price (up/down) and by battery (down).
 2. Cart survives a browser refresh (localStorage).
 3. Checkout validates the phone number (exactly 10 digits starting with `0`) and the email address, and refuses the order otherwise.
-4. Admin can change an order's status; moving an order to Cancelled puts its items back in stock.
+4. Delete a product in admin, with a confirmation dialog; order lines keep their name/price snapshot so existing orders stay readable.
+5. Admin can change an order's status; moving an order to Cancelled puts its items back in stock.
+6. Order lookup: customers enter a phone number at `/lookup` and see their orders and status.
+7. Admin overview at `/admin/overview`: revenue (non-cancelled orders, shipping included), order count, and low-stock products (stock ≤ 3, sold-out included).
+8. Custom feature: **device compare** at `/compare` — pick two refurbished devices and see price, condition grade, battery health and availability side by side, with a plain recommendation based on those four factors.
 
 ## Not finished
 
-- Delete a product in admin.
-- Order lookup by phone number.
-- Admin overview (revenue, order count, low-stock devices).
-- The "one more feature of your own choosing" extra.
-
-These were left out of scope to keep the required build, tests and brand within the session time. No other known defects.
+Nothing. All required features and all listed extras are implemented; no known defects.

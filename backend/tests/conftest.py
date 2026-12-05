@@ -1,11 +1,16 @@
 import os
 import sys
-import tempfile
 from pathlib import Path
 
-# Tests use a database of their own.
-_tmp = tempfile.mkdtemp(prefix="to-test-")
-os.environ["TO_DB"] = str(Path(_tmp) / "test.db")
+# Tests use a database of their own, under backend/.testdb (git-ignored).
+# A fixed directory is used instead of the system temp dir so the test DB
+# also works in sandboxed environments that restrict writes to new
+# temp directories.
+_db_dir = Path(__file__).resolve().parents[1] / ".testdb"
+_db_dir.mkdir(exist_ok=True)
+_db = _db_dir / "test.db"
+_db.unlink(missing_ok=True)  # every run starts fresh
+os.environ["TO_DB"] = str(_db)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

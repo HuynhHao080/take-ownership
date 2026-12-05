@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 
 from . import rules
 from .db import engine, order_lines, orders, products, seed_products
@@ -199,6 +199,66 @@ def list_orders():
     with engine.begin() as conn:
         rows = conn.execute(
             select(orders).order_by(orders.c.created_at.desc(), orders.c.id.desc())
+        ).fetchall()
+    return [
+        {
+            "id": r.id,
+            "code": r.code,
+            "customer_name": r.customer_name,
+            "phone": r.phone,
+            "total": r.total,
+            "status": r.status,
+            "created_at": r.created_at,
+        }
+        for r in rows
+    ]
+
+
+@api.delete("/products/{product_id}")
+def delete_product(product_id: str):
+    """Delete a product. Order lines keep their name/price snapshot, so
+    existing orders stay readable; cancelling them only restocks products
+    that still exist."""
+    with engine.begin() as conn:
+        existing = conn.execute(
+            select(products.c.id).where(products.c.id == product_id)
+        ).fetchone()
+        if existing is None:
+            raise HTTPException(404, "Kh�ng t�m th?y s?n ph?m.")
+        conn.execute(products.delete().where(products.c.id == product_id))
+    return {"ok": True}
+
+
+@api.get("/admin/overview")
+def admin_overview():
+    """Revenue (non-cancelled orders, shipping included), order count and
+    low-stock products (stock <= 3, sold-out included)."""
+    with engine.begin() as conn:
+        revenue = conn.execute(
+            select(func.coalesce(func.sum(orders.c.total), 0)).where(
+                orders.c.status != "Cancelled"
+            )
+        ).scalar()
+        count = conn.execute(select(func.count()).select_from(orders)).scalar()
+        low = conn.execute(
+            select(products).where(products.c.stock <= 3).order_by(products.c.stock)
+        ).fetchall()
+    return {
+        "revenue": int(revenue or 0),
+        "order_count": int(count or 0),
+        "low_stock": [row_to_product(r) for r in low],
+    }
+
+
+@api.get("/orders/lookup")
+def lookup_orders(phone: str):
+    """Customer order lookup: orders for a phone number, newest first."""
+    digits = (phone or "").strip()
+    with engine.begin() as conn:
+        rows = conn.execute(
+            select(orders)
+            .where(orders.c.phone == digits)
+            .order_by(orders.c.created_at.desc(), orders.c.id.desc())
         ).fetchall()
     return [
         {

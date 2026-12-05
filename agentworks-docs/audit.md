@@ -116,3 +116,17 @@
 **User Message**: "Approved. Close the AgentWorks workflow. Do not modify application code or repeat verification. I will push the repository manually outside the sandbox."
 **Agent Reply**: Workflow closed. All mandatory stages executed or explicitly skipped with recorded reason (Lean mode). DELIVER phase complete; OPERATE is a placeholder per coreflow. Push delegated to the user, outside the sandbox.
 **Context**: Final approval. Workflow ended.
+
+## Enhancement Cycle: Remaining Extras
+**Timestamp**: 2026-12-05T11:15:00+07:00
+**User Message**: "Start a new Lean AgentWorks enhancement cycle focused exclusively on the four remaining official extras. Preserve the completed workflow, existing implementation, and all 43 passing tests. Read the official requirements before making changes. Implement in priority order: 1. Admin overview (non-cancelled revenue, order count, low-stock stock<=3). 2. Product deletion with confirmation and safe handling of existing order references. 3. Customer order lookup by phone number. 4. Custom feature: compare two refurbished devices by price, grade, battery health, and availability. Reuse existing components, API patterns, database schema, and brand styling. Minimal implementation and targeted tests. Commit each completed, verified feature independently. Update state, audit, SUBMISSION.md. Do not modify docs/ or seed/. No new dependencies or refactoring. Stop adding features before 11:20 for regression and push by 11:25."
+**Agent Reply**: Implemented all four extras reusing existing patterns: backend endpoints GET /api/admin/overview, DELETE /api/products/{id} (order-line snapshots keep history readable; cancel restock is a no-op for deleted products), GET /api/orders/lookup?phone=; frontend pages AdminOverview, Lookup, Compare (custom extra: side-by-side price/grade/battery/availability with a plain recommendation), delete button with window.confirm in AdminProducts, new routes and header links. Fixed two environment bugs found on the way: SQLAlchemy URL now uses as_posix() (backslash URLs fail in paths containing an ampersand), and the test DB moved from system temp to backend/.testdb (sandboxed temp writes). New tests: 10 pytest cases in backend/tests/test_extras.py, self-cleaning so the shared test DB stays valid for test_orders.
+**Context**: Followed by external verification: TypeScript exit 0, Vitest 13/13, pytest 38/38, Playwright 2/2, npm test exit 0. Total 53/53.
+
+---
+
+## Enhancement Finalization
+**Timestamp**: 2026-12-05T11:2x:00+07:00
+**User Message**: "FINALIZE IMMEDIATELY. External verification passed: TypeScript exit 0, Vitest 13/13, pytest 38/38, Playwright 2/2, npm test exit 0. Total 53/53 tests passed. Update SUBMISSION.md and AgentWorks records with actual completed extras. Commit all reviewed enhancement changes now. No more tests, analysis, refactoring, or new features. I will push manually."
+**Agent Reply**: SUBMISSION.md updated: all 8 extras delivered, nothing unfinished, 53/53 tests. Committed enhancement changes. Push left to the user.
+**Context**: Enhancement cycle closed.

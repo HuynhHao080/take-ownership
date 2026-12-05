@@ -7,6 +7,9 @@ import Checkout from "./pages/Checkout";
 import Confirmation from "./pages/Confirmation";
 import AdminProducts from "./pages/AdminProducts";
 import AdminOrders from "./pages/AdminOrders";
+import AdminOverview from "./pages/AdminOverview";
+import Lookup from "./pages/Lookup";
+import Compare from "./pages/Compare";
 
 export default function App() {
   return (
@@ -22,6 +25,9 @@ export default function App() {
           <Route path="/admin" element={<Navigate to="/admin/products" replace />} />
           <Route path="/admin/products" element={<AdminProducts />} />
           <Route path="/admin/orders" element={<AdminOrders />} />
+          <Route path="/admin/overview" element={<AdminOverview />} />
+          <Route path="/lookup" element={<Lookup />} />
+          <Route path="/compare" element={<Compare />} />
         </Routes>
       </main>
     </>

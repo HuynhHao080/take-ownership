@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { listImages, listProducts, saveProduct } from "../api";
+import { deleteProduct, listImages, listProducts, saveProduct } from "../api";
 import { CATEGORY_NAME, imageUrl } from "../lib/format";
 import type { Product } from "../types";
 import GradeBadge from "../components/GradeBadge";
@@ -85,6 +85,13 @@ export default function AdminProducts() {
     } catch (err) {
       setErrors([err instanceof Error ? err.message : "Lưu thất bại."]);
     }
+  }
+
+  async function remove(p: Product) {
+    const ok = window.confirm(`Xóa "${p.name}"? Không thể hoàn tác.`);
+    if (!ok) return;
+    await deleteProduct(p.id).catch(() => {});
+    refresh();
   }
 
   return (
@@ -270,6 +277,14 @@ export default function AdminProducts() {
                   onClick={() => edit(p)}
                 >
                   Sửa
+                </button>
+                <button
+                  data-testid={`admin-delete-${p.id}`}
+                  className="btn-danger"
+                  style={{ marginLeft: 6 }}
+                  onClick={() => remove(p)}
+                >
+                  Xóa
                 </button>
               </td>
             </tr>

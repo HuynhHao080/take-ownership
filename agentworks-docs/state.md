@@ -3,7 +3,7 @@
 ## Project Details
 - **Project Kind**: Greenfield
 - **Started On**: 2026-12-05T10:11:00+07:00
-- **Active Stage**: Closed (2026-12-05)
+- **Active Stage**: Closed (enhancement cycle completed 2026-12-05: all 8 extras, 53/53 tests)
 
 ## Workspace Status
 - **Pre-existing Code**: No (docs, seed data and repo instructions only)
@@ -35,5 +35,6 @@
 - [x] Functional Design (approved 2026-12-05, commit 5ddc46a)
 - [x] Implementation (approved, all 9 steps done; `npm test` green)
 - [x] Build and Verify (completed 2026-12-05 11:09: 43/43 tests green, 8/8 criteria met; docs finalized in Deploy commit)
+- [x] Enhancement cycle (2026-12-05 11:15-11:2x: all 4 remaining extras delivered; 53/53 tests; verified externally)
 - [ ] Solution Design (SKIP - stack and structure fixed by steering)
 - [ ] Work Breakdown (SKIP - one unit of work)
