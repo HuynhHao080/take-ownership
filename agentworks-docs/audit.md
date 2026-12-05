@@ -110,3 +110,9 @@
 **Timestamp**: 2026-12-05T11:12:30+07:00
 **Agent Action**: `git push origin main` attempted 3 times; failed with "Could not resolve host: github.com" (no network access in the build environment). Remote head not yet updated; push must be run manually from a machine with network access.
 **Context**: Deploy commit 4366246 created locally; push pending.
+
+## Workflow Close
+**Timestamp**: 2026-12-05T11:13:30+07:00
+**User Message**: "Approved. Close the AgentWorks workflow. Do not modify application code or repeat verification. I will push the repository manually outside the sandbox."
+**Agent Reply**: Workflow closed. All mandatory stages executed or explicitly skipped with recorded reason (Lean mode). DELIVER phase complete; OPERATE is a placeholder per coreflow. Push delegated to the user, outside the sandbox.
+**Context**: Final approval. Workflow ended.
