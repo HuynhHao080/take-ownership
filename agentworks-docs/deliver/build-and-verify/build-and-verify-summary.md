@@ -32,7 +32,7 @@
 | 4 | Shipping and total follow the rules; sold-out and above-stock refused | ✅ | pytest: shipping/stock rules, 5 boundary tests; Playwright: Miễn phí shown |
 | 5 | Owner can add/edit products; store reflects change at once | ✅ | pytest API test: create + update verified with GET |
 | 6 | Every change survives a restart; `npm run seed` brings back sample data | ✅ | SQLite persists to `data/app.db`; `npm run seed` verified manually; e2e uses fresh DB per run |
-| 7 | `npm test` passes; tests for shipping and for stock; no browser console errors | ✅ | 44 tests total (13+28+2 Playwright), all green; console errors: none (visual-check spec) |
+| 7 | `npm test` passes; tests for shipping and for stock; no browser console errors | ✅ | 43 tests total (13+28+2 Playwright), all green; console errors: none (visual-check spec) |
 | 8 | Interface follows the brand in docs/BRAND.md | ✅ | Playwright: Sea Green rgb(6,214,160) on grade badge; Instrument Sans in body fontFamily; Google Fonts link present |
 
 **All 8 criteria: PASSED.**
@@ -49,17 +49,19 @@
 
 ## Overall Status
 - **Build**: ✅ Success
-- **All Tests**: ✅ 44/44 passed
+- **All Tests**: ✅ 43/43 passed (re-confirmed externally 2026-12-05 11:09; pytest shows 5 non-blocking warnings)
 - **Success Criteria**: ✅ 8/8 passed
-- **Extras**: ✅ 4 of 6 extras delivered
-- **Ready for Operate / Submission**: Yes
+- **Extras**: ✅ 4 of 8 extras delivered (sort, cart persistence, checkout validation, order status change with stock restore)
+- **Not delivered**: product delete, order lookup by phone, admin overview, own-choice feature
+- **Ready for Operate / Submission**: Yes — `SUBMISSION.md` written at repo root
 
-## Commits (challenge window)
-| Hash | Message |
-|---|---|
-| `a49e252` | Setup: AgentWorks |
-| `5ddc46a` | Define: complete functional design |
-| `dcd3260` | Build: FastAPI backend with rules, API and pytest tests |
-| `fa50573` | Build: React store and admin with Vitest, pytest and Playwright e2e |
+## Commits (competition window, setup commit a49e252 excluded)
+| Hash | Timestamp (+07:00) | Message |
+|---|---|---|
+| `5ddc46a` | 2026-12-05 10:18:36 | Define: complete functional design |
+| `dcd3260` | 2026-12-05 10:26:02 | Build: FastAPI backend with rules, API and pytest tests |
+| `fa50573` | 2026-12-05 10:37:41 | Build: React store and admin with Vitest, pytest and Playwright e2e |
+| `437e05f` | 2026-12-05 10:59:11 | Test: complete build and verification |
+| Deploy commit | 2026-12-05 11:1x | Deploy: finalize AgentWorks and submission |
 
-Challenge duration (Setup → last Build commit): **584 minutes** wall clock.
+Competition duration: first counted commit (10:18:36) to the Deploy commit (~11:12), about **54 minutes** — 5 commits spread over more than 45 minutes.

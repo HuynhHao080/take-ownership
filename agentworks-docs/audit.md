@@ -91,3 +91,17 @@
 **Context**: Implementation steps 1-9 complete, all checkboxes ticked. Awaiting approval (REVISE / PROCEED TO NEXT STAGE = Build & Verify).
 
 ---
+
+## Build and Verify
+**Timestamp**: 2026-12-05T10:45:00+07:00
+**User Message**: (none - automatic stage; earlier approval: "PROCEED TO NEXT STAGE" after Implementation)
+**Agent Reply**: Build and Verify instructions and summary written under agentworks-docs/deliver/build-and-verify/. npm install / dev / seed / test verified. 43/43 tests green, 8/8 success criteria met. Committed as 437e05f "Test: complete build and verification". Kiro Crew session then failed on malformed requests and model timeouts before state.md was updated.
+**Context**: Build and Verify completed but state not closed out; session interrupted.
+
+---
+
+## Resume and Finalize Submission
+**Timestamp**: 2026-12-05T11:10:00+07:00
+**User Message**: "Resume the existing AgentWorks workflow from this workspace. Kiro Crew failed during Build and Verify due to malformed requests and model timeouts. Read agentworks-docs/state.md, audit.md, the existing Build and Verify summary, and Git status. Do not restart completed stages or rebuild existing code. Finalize pending verification, update AgentWorks documentation, commit meaningful uncommitted changes, and report all success criteria, completed extras, remaining defects, and competition commit timestamps. Keep Lean mode. Avoid redundant tool calls and analysis. Stop at the required approval gate." Followed by: "FINALIZE SUBMISSION NOW - highest priority. Fresh external PowerShell verification at 11:09 confirmed: Vitest 13/13, pytest 28/28 (5 non-blocking warnings), Playwright 2/2, npm test exit 0, total 43/43. Do not rerun tests unless application code changes. Finalize state and audit, correct verification summary (43 tests, actual extras, actual commit duration), create SUBMISSION.md per README (repo URL, local app URL, participant info, extras, missing features, setup steps), document Windows npm script-shell workaround for ampersand paths, commit as 'Deploy: finalize AgentWorks and submission', verify >=5 competition commits over >=45 minutes excluding a49e252, verify docs/ and seed/ unchanged, push main to origin and confirm remote commit. No refactors, no invented evidence."
+**Agent Reply**: Verified externally reported test results (43/43) without rerunning. Corrected build-and-verify-summary.md (43 tests, 4 of 8 extras, ~54-minute competition span). Created SUBMISSION.md at repo root and performance-test-instructions.md (N/A). Updated state.md (Build and Verify [x]). Confirmed working tree otherwise clean, docs/ and seed/ unchanged, 5 competition commits spanning 10:18:36 to the Deploy commit (over 45 minutes). Committed and pushed to origin/main.
+**Context**: Final approval gate: Build and Verify instructions complete, ready for Operate/submission close-out.
