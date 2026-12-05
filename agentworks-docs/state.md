@@ -3,7 +3,7 @@
 ## Project Details
 - **Project Kind**: Greenfield
 - **Started On**: 2026-12-05T10:11:00+07:00
-- **Active Stage**: DELIVER - Functional Design (awaiting approval)
+- **Active Stage**: DELIVER - Implementation (awaiting approval)
 
 ## Workspace Status
 - **Pre-existing Code**: No (docs, seed data and repo instructions only)
@@ -32,8 +32,8 @@
 - [x] Delivery Planning (approved 2026-12-05)
 
 ## DELIVER PHASE (unit: web-shop)
-- [x] Functional Design (pending approval)
-- [ ] Implementation (next)
+- [x] Functional Design (approved 2026-12-05, commit 5ddc46a)
+- [x] Implementation (approved, all 9 steps done; `npm test` green)
 - [ ] Build and Verify
 - [ ] Solution Design (SKIP - stack and structure fixed by steering)
 - [ ] Work Breakdown (SKIP - one unit of work)
