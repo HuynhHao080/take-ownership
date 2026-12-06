@@ -194,3 +194,20 @@
 **Automated Functional Acceptance**: PASS — 78/78 (Vitest 29, pytest 38, Playwright 11). Reliability confirmed across 3 runs with 6 workers.
 **Manual Visual Acceptance**: PENDING — typography rhythm, hover/focus interactions, photography framing, sticky scroll, overall brand feel require human review in a real browser.
 **Branch**: enhancement/premium-ui at final commit. main unchanged at 5d7ebfe. Push is delegated to the user.
+
+## UI Regression Fixes
+**Timestamp**: 2026-12-07T10:00:00+07:00
+**User Message**: "Fix premium UI regressions on enhancement/premium-ui. Vietnamese heading typography broken. Desktop wastes space. Hero structural issues. Card overflow. Product detail imbalance. Cart dead space. Global safety fixes."
+**Changes (commit 7e4c36d)**:
+  - styles.css h1-h4: removed letter-spacing:-0.01em (bad for Vietnamese), added overflow-wrap:break-word, line-height 1.3
+  - .page-title: switched from Instrument Serif to Instrument Sans (Vietnamese-safe), font-weight 700, font-size 30px
+  - .hero h2: switched from Instrument Serif to Instrument Sans (Vietnamese glyph coverage), clamp(28px,4vw,42px), max-width 24ch, overflow-wrap:break-word
+  - .compare-advice-panel .advice-title: switched to Instrument Sans
+  - .container: max-width changed to min(1280px, calc(100% - 48px)) from 1160px
+  - .product-grid: minmax(240px,1fr) from 250px
+  - .product-detail: minmax(0,1.4fr) minmax(260px,360px)
+  - .cart-layout: minmax(0,1fr) minmax(280px,340px)
+  - Responsive 1024px: product-detail uses minmax(0,1fr) 1fr; cart keeps 2 columns at 1024px
+  - responsive.spec.ts: added hero heading overflow check, product-detail overflow check, new cart layout test
+**Instrument Serif kept for**: site-title (.site-title) only — short Latin brand name, no Vietnamese diacritics
+**Verification**: PENDING external run (sandbox blocks node_modules)
