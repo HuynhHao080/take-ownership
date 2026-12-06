@@ -179,3 +179,10 @@
 **Solution**: Two Playwright projects with two webServers on different port pairs (5173/8000 for main, 5174/8001 for isolated), each with its own DB file. Projects run in parallel (fullyParallel:true). Made Vite proxy configurable via BACKEND_PORT env var and server port via FRONTEND_PORT env var in vite.config.ts. playwright.config.ts uses webServer array; each entry passes TO_DB/FRONTEND_PORT/BACKEND_PORT in env, which the subprocess tree inherits. visual-check always gets a fresh seeded DB with 0 orders.
 **Committed**: 021e1bc.
 **Context**: External verification required (sandbox blocks node_modules). Commands below.
+
+## Enhancement Cycle 2: WebServer Startup Fix
+**Timestamp**: 2026-12-06T04:00:00+07:00
+**User Message**: "FIX PLAYWRIGHT WEBSERVER STARTUP. 'Build' not recognized / Cannot find module concurrently. Root cause: CMD parsing & in workspace path. Avoid CMD shims. Use Node.js entry point. Preserve both isolated webServers."
+**Root cause**: playwright.config.ts used concurrently via the `devCmd()` string containing the full workspace path with `&`. Playwright passes webServer.command to the system shell (cmd.exe on Windows). cmd.exe splits the command string on `&`, truncating the path and producing 'Build' is not recognized.
+**Fix (commit 1fbd4c9)**: Created e2e/serve.mjs — a small Node.js ESM launcher that uses child_process.spawn() with shell:false for all processes. The command string passed to Playwright webServer is `node e2e/serve.mjs <port> <port>` — no special characters, safe for CMD. serve.mjs resolves the workspace root via import.meta.url (not the shell path), finds uv.exe by probing known install locations, and spawns backend+frontend independently. All env vars (TO_DB, FRONTEND_PORT, BACKEND_PORT) are inherited from Playwright webServer.env through the process tree. The npm frontend process uses npm_execpath when available, otherwise falls back to `npm` via shell:true (safe — no workspace path in the command string itself). playwright.config.ts now uses `node e2e/serve.mjs 5173 8000` and `node e2e/serve.mjs 5174 8001` for the two isolated projects.
+**Verification**: PENDING external run.
