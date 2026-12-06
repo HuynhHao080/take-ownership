@@ -33,7 +33,7 @@ export default function Confirmation() {
           Tiếp tục mua sắm
         </Link>
         <Link to="/lookup" className="btn-secondary">
-          Tra cứu đơn hàng
+          Kiểm tra trạng thái
         </Link>
       </div>
     </div>

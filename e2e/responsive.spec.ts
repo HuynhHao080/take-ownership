@@ -70,13 +70,17 @@ test("compare highlights the stronger device and gives advice", async ({ page })
   await expect(page.getByTestId("compare-layout")).toBeVisible();
   await expect(page.getByTestId("compare-col-a")).toBeVisible();
   await expect(page.getByTestId("compare-col-b")).toBeVisible();
-  // d01 (A, 92%, 4 in stock) vs d04 (A, 89%, 3 in stock, slightly cheaper):
-  // d01 wins battery + stock, d04 wins price, grade ties => d01 recommended.
-  await page.getByTestId("compare-select-b").selectOption("d04");
+  // Compare d08 (B, 88%, stock=0, 12.9M) vs d03 (C, 78%, stock=0, 7.5M).
+  // Both sold-out so stock is a tie.
+  // d08 wins grade (B>C) and battery (88>78); d03 wins price (7.5M < 12.9M).
+  // d08: 2 axes, d03: 1 axis => d08 (col-a) is the winner.
+  // These stocks never change from other e2e tests (no test buys d08 or d03).
+  await page.getByTestId("compare-select-a").selectOption("d08");
+  await page.getByTestId("compare-select-b").selectOption("d03");
   await expect(page.getByTestId("compare-col-a")).toHaveClass(/winner/);
-  await expect(page.getByTestId("compare-advice")).toContainText("MacBook");
+  await expect(page.getByTestId("compare-advice")).toContainText("Samsung Galaxy Tab");
   // Swap to the same device: tie message.
-  await page.getByTestId("compare-select-b").selectOption("d01");
+  await page.getByTestId("compare-select-b").selectOption("d08");
   await expect(page.getByText("giống nhau")).toBeVisible();
 });
 
