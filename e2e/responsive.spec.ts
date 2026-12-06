@@ -45,8 +45,15 @@ test.describe("responsive layout", () => {
 test("home renders hero, filters and 10 product cards", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
+  // Hero heading must be visible and not overflow horizontally.
+  const heroH2 = page.locator(".hero h2");
+  await expect(heroH2).toBeVisible();
+  await expect(heroH2).toContainText("mở hộp");
+  const heroOverflow = await heroH2.evaluate(
+    (el) => el.scrollWidth > el.clientWidth + 2
+  );
+  expect(heroOverflow).toBe(false);
   await expect(page.locator(".hero")).toBeVisible();
-  await expect(page.locator(".hero h2")).toContainText("mở hộp");
   await expect(
     page.getByTestId("home-product-grid").locator(".product-panel")
   ).toHaveCount(10);
@@ -62,6 +69,11 @@ test("product page shows photo, battery and buy box", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "MacBook Air M1" })).toBeVisible();
   await expect(page.locator(".buy-box")).toBeVisible();
   await expect(page.locator(".battery-full")).toBeVisible();
+  // Product detail layout must not overflow.
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
 });
 
 test("compare highlights the stronger device and gives advice", async ({ page }) => {
@@ -84,8 +96,20 @@ test("compare highlights the stronger device and gives advice", async ({ page })
   await expect(page.getByText("giống nhau")).toBeVisible();
 });
 
-test("lookup with a phone shows orders and status", async ({ page }) => {
+test("cart layout is stable and not overflowing", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  // Add an item then check cart layout.
+  await page.goto("/product/d05");
+  await page.getByTestId("product-add-to-cart").click();
+  await page.getByTestId("header-cart-link").click();
+  await expect(page.locator(".cart-layout")).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("lookup with a phone shows orders and status", async ({ page }) => {  await page.setViewportSize({ width: 1440, height: 900 });
   // Place an order first so lookup has data.
   await page.goto("/product/d02");
   await page.getByTestId("product-add-to-cart").click();
