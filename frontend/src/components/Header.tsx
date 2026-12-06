@@ -33,7 +33,6 @@ export default function Header() {
               data-testid="header-cart-link"
               className="cart-link"
               to="/cart"
-              aria-label={`Giỏ hàng, ${count} sản phẩm`}
             >
               Giỏ hàng
               <span data-testid="header-cart-count" className="cart-count">
