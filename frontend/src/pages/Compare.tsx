@@ -1,9 +1,43 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { listProducts } from "../api";
 import type { Product } from "../types";
+import { CATEGORY_NAME, imageUrl } from "../lib/format";
+import { axisWinners, compareAdvice, scorePair } from "../lib/compare";
 import GradeBadge from "../components/GradeBadge";
 import Money from "../components/Money";
 import { BatteryPercent } from "../components/Battery";
+
+const AXI = [
+  {
+    label: "Giá",
+    render: (p: Product) => <Money value={p.price} />,
+  },
+  {
+    label: "Cấp tình trạng",
+    render: (p: Product) => <GradeBadge grade={p.grade} />,
+  },
+  {
+    label: "Độ khỏe pin",
+    render: (p: Product) =>
+      p.battery === null ? (
+        <span style={{ color: "var(--midnight-soft)" }}>—</span>
+      ) : (
+        <BatteryPercent value={p.battery} />
+      ),
+  },
+  {
+    label: "Tình trạng kho",
+    render: (p: Product) =>
+      p.stock <= 0 ? (
+        <span className="chip chip-out">Hết hàng</span>
+      ) : p.stock <= 3 ? (
+        <span className="chip chip-low">Còn {p.stock} (sắp hết)</span>
+      ) : (
+        <span className="mono">Còn {p.stock}</span>
+      ),
+  },
+];
 
 export default function Compare() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -23,50 +57,37 @@ export default function Compare() {
   const pa = products.find((p) => p.id === a);
   const pb = products.find((p) => p.id === b);
 
-  const rows = useMemo(
-    () => [
-      {
-        label: "Tên",
-        render: (p: Product) => p.name,
-      },
-      {
-        label: "Giá",
-        render: (p: Product) => <Money value={p.price} />,
-        note: (p: Product) => `price:${p.price}`,
-      },
-      {
-        label: "Grade",
-        render: (p: Product) => <GradeBadge grade={p.grade} />,
-      },
-      {
-        label: "Pin",
-        render: (p: Product) => <BatteryPercent value={p.battery} />,
-      },
-      {
-        label: "Tình trạng",
-        render: (p: Product) =>
-          p.stock <= 0 ? (
-            <span data-testid="sold-out" className="sold-out">
-              Sold out
-            </span>
-          ) : (
-            <span className="mono">
-              Còn {p.stock}
-            </span>
-          ),
-        note: (p: Product) => `stock:${p.stock}`,
-      },
-    ],
-    []
-  );
+  if (products.length < 2) {
+    return (
+      <div>
+        <h2 className="page-title">So sánh thiết bị</h2>
+        <div className="empty">
+          <span className="empty-icon" aria-hidden="true">/</span>
+          Cần ít nhất hai thiết bị để so sánh.
+        </div>
+      </div>
+    );
+  }
+
+  const sameDevice = !!pa && !!pb && pa.id === pb.id;
+  const winners = pa && pb && !sameDevice ? axisWinners(pa, pb) : null;
+  const wins = pa && pb && !sameDevice ? scorePair(pa, pb) : { aWins: 0, bWins: 0 };
+  const aIsWinner = !sameDevice && wins.aWins > wins.bWins;
+  const bIsWinner = !sameDevice && wins.bWins > wins.aWins;
 
   return (
     <div>
       <h2 className="page-title">So sánh thiết bị</h2>
-      <div className="panel" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <div className="field">
-          <label>Thiết bị 1</label>
+      <p className="page-subtitle">
+        Chọn hai thiết bị để xem khác biệt về giá, tình trạng, pin và sẵn có.
+        Ô được đánh dấu là ô tốt hơn.
+      </p>
+
+      <div className="toolbar" style={{ marginTop: 0 }}>
+        <div className="field" style={{ flex: "1 1 260px", margin: 0 }}>
+          <label htmlFor="compare-a">Thiết bị thứ nhất</label>
           <select
+            id="compare-a"
             data-testid="compare-select-a"
             value={a}
             onChange={(e) => setA(e.target.value)}
@@ -78,9 +99,10 @@ export default function Compare() {
             ))}
           </select>
         </div>
-        <div className="field">
-          <label>Thiết bị 2</label>
+        <div className="field" style={{ flex: "1 1 260px", margin: 0 }}>
+          <label htmlFor="compare-b">Thiết bị thứ hai</label>
           <select
+            id="compare-b"
             data-testid="compare-select-b"
             value={b}
             onChange={(e) => setB(e.target.value)}
@@ -94,54 +116,62 @@ export default function Compare() {
         </div>
       </div>
 
-      {pa && pb && (
-        <table data-testid="compare-table">
-          <thead>
-            <tr>
-              <th></th>
-              <th data-testid="compare-name-a">{pa.name}</th>
-              <th data-testid="compare-name-b">{pb.name}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                <td>{row.render(pa)}</td>
-                <td>{row.render(pb)}</td>
-              </tr>
-            ))}
-            <tr>
-              <th scope="row">Khuyến nghị</th>
-              <td colSpan={2} className="mono" data-testid="compare-advice">
-                {advice(pa, pb)}
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      {sameDevice && (
+        <div className="empty" style={{ marginTop: 24 }}>
+          <span className="empty-icon" aria-hidden="true">=</span>
+          Hai thiết bị giống nhau. Chọn hai thiết bị khác để so sánh.
+        </div>
+      )}
+
+      {pa && pb && !sameDevice && (
+        <>
+          <div className="compare-layout" data-testid="compare-layout">
+            {[pa, pb].map((p, i) => {
+              const isWinner = i === 0 ? aIsWinner : bIsWinner;
+              return (
+                <div
+                  key={p.id}
+                  className={`compare-col${isWinner ? " winner" : ""}`}
+                  data-testid={`compare-col-${i === 0 ? "a" : "b"}`}
+                >
+                  <div className="compare-head">
+                    <img src={imageUrl(p.image)} alt={p.name} />
+                    <div>
+                      <span className="product-category">
+                        {CATEGORY_NAME[p.category] ?? p.category}
+                      </span>
+                      <h3>
+                        <Link to={`/product/${p.id}`}>{p.name}</Link>
+                      </h3>
+                    </div>
+                  </div>
+                  <ul className="compare-rows">
+                    {AXI.map((axis, idx) => {
+                      const aBetter = winners?.[idx] === (i === 0);
+                      return (
+                        <li
+                          key={axis.label}
+                          className={aBetter ? "better" : undefined}
+                        >
+                          <span className="label">{axis.label}</span>
+                          <span className="value">{axis.render(p)}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="compare-advice-panel">
+            <span className="advice-title">Khuyến nghị</span>
+            <p data-testid="compare-advice" style={{ margin: 0 }}>
+              {compareAdvice(pa, pb, wins)}
+            </p>
+          </div>
+        </>
       )}
     </div>
   );
-}
-
-const GRADE_ORDER: Record<string, number> = { A: 3, B: 2, C: 1, Parts: 0 };
-
-function advice(pa: Product, pb: Product): string {
-  if (pa.id === pb.id) return "Hai thiết bị giống nhau, chọn thiết bị khác để so sánh.";
-  // Compare on price (lower is better), grade and battery (higher is better).
-  let aScore = 0;
-  let bScore = 0;
-  if (pa.price < pb.price) aScore++;
-  else if (pb.price < pa.price) bScore++;
-  const ga = GRADE_ORDER[pa.grade] ?? 0;
-  const gb = GRADE_ORDER[pb.grade] ?? 0;
-  if (ga > gb) aScore++;
-  else if (gb > ga) bScore++;
-  if ((pa.battery ?? 0) > (pb.battery ?? 0)) aScore++;
-  else if ((pb.battery ?? 0) > (pa.battery ?? 0)) bScore++;
-  if (pa.stock > 0 && pb.stock <= 0) aScore++;
-  else if (pb.stock > 0 && pa.stock <= 0) bScore++;
-  if (aScore > bScore) return `${pa.name} phù hợp hơn: giá, grade, pin và sẵn có tốt hơn.`;
-  if (bScore > aScore) return `${pb.name} phù hợp hơn: giá, grade, pin và sẵn có tốt hơn.`;
-  return "Hai thiết bị ngang nhau về giá, grade và pin; chọn theo nhu cầu.";
 }
