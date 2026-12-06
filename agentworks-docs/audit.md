@@ -170,3 +170,12 @@
   Fix: scrollIntoViewIfNeeded() to trigger lazy load, then expect.poll() with complete && naturalWidth > 0 and 10s timeout. This is auto-retrying (not a sleep), preserves the assertion, and correctly handles asynchronous image decoding.
 **Committed**: c5dd046.
 **Context**: External verification required (sandbox blocks node_modules). Commands below.
+
+## Enhancement Cycle 2: E2E Test Isolation Fix
+**Timestamp**: 2026-12-06T03:30:00+07:00
+**User Message**: "FINAL TEST ISOLATION FIX. visual-check:58 expected admin-order-table count 0, got 1. Shared SQLite DB across parallel Playwright workers. Fix isolation architecture, not just the assertion."
+**Analysis**: playwright.config.ts used one webServer and one DB (data/e2e-{pid}.db). With multiple workers, place-order and responsive/lookup tests created orders before visual-check ran. visual-check asserts admin-order-table count=0 (clean DB). The fix requires genuine per-spec-group isolation.
+**Rejected approaches**: (1) workers:1 alone — visual-check runs last alphabetically, still sees prior orders. (2) Renaming file — fragile hack. (3) Weakening assertion — against requirements. (4) Reset API endpoint — backend change. (5) Single-port two servers — impossible (port conflict).
+**Solution**: Two Playwright projects with two webServers on different port pairs (5173/8000 for main, 5174/8001 for isolated), each with its own DB file. Projects run in parallel (fullyParallel:true). Made Vite proxy configurable via BACKEND_PORT env var and server port via FRONTEND_PORT env var in vite.config.ts. playwright.config.ts uses webServer array; each entry passes TO_DB/FRONTEND_PORT/BACKEND_PORT in env, which the subprocess tree inherits. visual-check always gets a fresh seeded DB with 0 orders.
+**Committed**: 021e1bc.
+**Context**: External verification required (sandbox blocks node_modules). Commands below.
