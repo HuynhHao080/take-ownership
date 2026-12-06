@@ -8,6 +8,13 @@ import GradeBadge from "../components/GradeBadge";
 import { BatteryFull } from "../components/Battery";
 import Money from "../components/Money";
 
+const GRADE_VI: Record<string, string> = {
+  A: "Như mới",
+  B: "Ít dấu sử dụng",
+  C: "Có dấu sử dụng rõ",
+  Parts: "Lấy linh kiện",
+};
+
 export default function ProductPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -18,83 +25,144 @@ export default function ProductPage() {
 
   useEffect(() => {
     setQty(1);
+    setProduct(null);
+    setError("");
     getProduct(id!)
       .then(setProduct)
       .catch((e) => setError(e.message));
   }, [id]);
 
-  if (error) return <p className="form-error">{error}</p>;
-  if (!product) return <p className="empty">Đang tải...</p>;
+  if (error)
+    return (
+      <div className="empty" role="alert">
+        <span className="empty-icon" aria-hidden="true">!</span>
+        Không tải được thiết bị này. {error}
+      </div>
+    );
+  if (!product)
+    return (
+      <div className="skeleton-grid" aria-label="Đang tải thiết bị">
+        <div className="skeleton-card" style={{ gridColumn: "1 / -1" }}>
+          <div className="skeleton sk-img" />
+          <div className="skeleton sk-line" />
+          <div className="skeleton sk-line short" />
+        </div>
+      </div>
+    );
 
   const soldOut = product.stock <= 0;
 
   return (
-    <div className="panel" style={{ display: "grid", gap: "14px" }}>
-      <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
-        <img
-          src={imageUrl(product.image)}
-          alt={product.name}
-          style={{ width: 320, borderRadius: 12, objectFit: "cover" }}
-        />
-        <div style={{ flex: 1, minWidth: 260 }}>
-          <h2 className="page-title">{product.name}</h2>
-          <p className="mono">{CATEGORY_NAME[product.category]}</p>
-          <div className="product-meta">
-            <GradeBadge grade={product.grade} />
-            <span>{GRADE_MEANING[product.grade]}</span>
-          </div>
-          {product.battery !== null && (
-            <div style={{ margin: "12px 0" }}>
-              <BatteryFull value={product.battery} />
-            </div>
-          )}
-          <p>Tồn kho: {product.stock}</p>
-          <p style={{ fontSize: 22 }}>
-            <Money value={product.price} />
-          </p>
-        </div>
-      </div>
-      <p>{product.description}</p>
-      {!soldOut ? (
-        <div className="qty-controls">
-          <label htmlFor="qty">Số lượng</label>
-          <button
-            data-testid="product-qty-minus"
-            onClick={() => setQty((q) => Math.max(1, q - 1))}
-          >
-            −
-          </button>
-          <span data-testid="product-qty" className="mono">
-            {qty}
-          </span>
-          <button
-            data-testid="product-qty-plus"
-            onClick={() =>
-              setQty((q) => Math.min(product.stock, q + 1))
-            }
-          >
-            +
-          </button>
-          <button
-            data-testid="product-add-to-cart"
-            className="btn-primary"
-            onClick={() => add(product.id, qty)}
-          >
-            Thêm vào giỏ
-          </button>
-        </div>
-      ) : (
-        <p data-testid="sold-out" className="sold-out" style={{ width: 100 }}>
-          Sold out
-        </p>
-      )}
+    <article>
       <button
         className="btn-secondary"
         data-testid="product-back"
         onClick={() => navigate("/")}
+        style={{ marginBottom: 20 }}
       >
         ← Về cửa hàng
       </button>
-    </div>
+      <div className="product-detail">
+        <div>
+          <div className="product-photo">
+            <img
+              src={imageUrl(product.image)}
+              alt={product.name}
+              style={{ objectFit: "cover" }}
+            />
+          </div>
+          <section className="panel" style={{ marginTop: 24 }}>
+            <h3>Về thiết bị này</h3>
+            <p style={{ marginBottom: 0, color: "var(--midnight-soft)" }}>
+              {product.description}
+            </p>
+          </section>
+        </div>
+
+        <div className="buy-box panel">
+          <div>
+            <span className="product-category">
+              {CATEGORY_NAME[product.category] ?? product.category}
+            </span>
+            <h2 className="page-title" style={{ marginBottom: 8 }}>
+              {product.name}
+            </h2>
+          </div>
+          <p className="price-xl" data-testid="product-price">
+            <Money value={product.price} />
+          </p>
+
+          <ul className="spec-list">
+            <li>
+              <span className="label">Cấp tình trạng</span>
+              <span>
+                <GradeBadge grade={product.grade} />{" "}
+                <span style={{ color: "var(--midnight-soft)", fontSize: 13 }}>
+                  {GRADE_VI[product.grade] ?? GRADE_MEANING[product.grade]}
+                </span>
+              </span>
+            </li>
+            <li>
+              <span className="label">Độ khỏe pin</span>
+              <span>
+                {product.battery === null ? (
+                  "—"
+                ) : (
+                  <BatteryFull value={product.battery} />
+                )}
+              </span>
+            </li>
+            <li>
+              <span className="label">Tình trạng kho</span>
+              <span className="mono">
+                {soldOut ? (
+                  <span className="chip chip-out">Hết hàng</span>
+                ) : (
+                  `Còn ${product.stock}`
+                )}
+              </span>
+            </li>
+          </ul>
+
+          {soldOut ? (
+            <p data-testid="sold-out" className="sold-out" style={{ textAlign: "center" }}>
+              Sold out
+            </p>
+          ) : (
+            <>
+              <div className="qty-controls" style={{ gap: 12 }}>
+                <label htmlFor="qty" style={{ margin: 0 }}>
+                  Số lượng
+                </label>
+                <button
+                  data-testid="product-qty-minus"
+                  aria-label="Giảm số lượng"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                >
+                  −
+                </button>
+                <span data-testid="product-qty" className="mono" style={{ minWidth: 20, textAlign: "center" }}>
+                  {qty}
+                </span>
+                <button
+                  data-testid="product-qty-plus"
+                  aria-label="Tăng số lượng"
+                  onClick={() => setQty((q) => Math.min(product.stock, q + 1))}
+                >
+                  +
+                </button>
+              </div>
+              <button
+                data-testid="product-add-to-cart"
+                className="btn-primary"
+                onClick={() => add(product.id, qty)}
+              >
+                Thêm vào giỏ
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

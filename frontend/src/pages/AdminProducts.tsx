@@ -101,9 +101,14 @@ export default function AdminProducts() {
           Sản phẩm
         </Link>
         <Link to="/admin/orders">Đơn hàng</Link>
+        <Link to="/admin/overview">Tổng quan</Link>
       </div>
       <h2 className="page-title">Sản phẩm</h2>
-      {message && <p className="mono">{message}</p>}
+      {message && (
+        <p className="mono" role="status" style={{ color: "var(--sea-green-ink)" }}>
+          {message}
+        </p>
+      )}
 
       {draft ? (
         <div className="panel" style={{ marginBottom: 20 }}>
@@ -238,59 +243,75 @@ export default function AdminProducts() {
         </p>
       )}
 
-      <table data-testid="admin-product-table">
-        <thead>
-          <tr>
-            <th>Ảnh</th>
-            <th>Tên</th>
-            <th>Loại</th>
-            <th>Grade</th>
-            <th>Pin</th>
-            <th>Giá</th>
-            <th>Tồn</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {products.map((p) => (
-            <tr key={p.id} data-testid={`admin-row-${p.id}`}>
-              <td>
-                <img
-                  src={imageUrl(p.image)}
-                  alt={p.name}
-                  style={{ width: 60, borderRadius: 6 }}
-                />
-              </td>
-              <td>{p.name}</td>
-              <td>{CATEGORY_NAME[p.category]}</td>
-              <td>
-                <GradeBadge grade={p.grade} />
-              </td>
-              <td className="mono">{p.battery === null ? "—" : `${p.battery}%`}</td>
-              <td>
-                <Money value={p.price} />
-              </td>
-              <td className="mono">{p.stock}</td>
-              <td>
-                <button
-                  data-testid={`admin-edit-${p.id}`}
-                  onClick={() => edit(p)}
-                >
-                  Sửa
-                </button>
-                <button
-                  data-testid={`admin-delete-${p.id}`}
-                  className="btn-danger"
-                  style={{ marginLeft: 6 }}
-                  onClick={() => remove(p)}
-                >
-                  Xóa
-                </button>
-              </td>
+      <div className="table-wrap">
+        <table data-testid="admin-product-table">
+          <thead>
+            <tr>
+              <th>Ảnh</th>
+              <th>Tên</th>
+              <th>Loại</th>
+              <th>Grade</th>
+              <th>Pin</th>
+              <th>Giá</th>
+              <th>Tồn</th>
+              <th></th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {products.map((p) => (
+              <tr key={p.id} data-testid={`admin-row-${p.id}`}>
+                <td>
+                  <img
+                    src={imageUrl(p.image)}
+                    alt={p.name}
+                    style={{ width: 56, borderRadius: 8, display: "block" }}
+                  />
+                </td>
+                <td style={{ fontWeight: 600 }}>{p.name}</td>
+                <td>{CATEGORY_NAME[p.category]}</td>
+                <td>
+                  <GradeBadge grade={p.grade} />
+                </td>
+                <td className="mono">
+                  {p.battery === null ? "—" : `${p.battery}%`}
+                </td>
+                <td>
+                  <Money value={p.price} />
+                </td>
+                <td>
+                  {p.stock <= 0 ? (
+                    <span className="chip chip-out">{p.stock}</span>
+                  ) : p.stock <= 3 ? (
+                    <span className="chip chip-low">{p.stock}</span>
+                  ) : (
+                    <span className="mono">{p.stock}</span>
+                  )}
+                </td>
+                <td>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <button
+                      className="btn-secondary"
+                      style={{ padding: "6px 12px" }}
+                      data-testid={`admin-edit-${p.id}`}
+                      onClick={() => edit(p)}
+                    >
+                      Sửa
+                    </button>
+                    <button
+                      data-testid={`admin-delete-${p.id}`}
+                      className="btn-danger"
+                      style={{ padding: "6px 12px" }}
+                      onClick={() => remove(p)}
+                    >
+                      Xóa
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

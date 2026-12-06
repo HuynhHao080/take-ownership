@@ -28,8 +28,12 @@ test("UI, console and brand check", async ({ page }) => {
   // Photos served by the backend.
   const img = page.getByTestId("product-card-d01").locator("img");
   expect(await img.getAttribute("src")).toContain("macbook-air-m1.jpg");
-  const status = await img.evaluate((el) => (el as HTMLImageElement).naturalWidth > 0);
-  expect(status).toBe(true);
+  // Scroll into view to trigger lazy-load, then wait for decode.
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(
+    () => img.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0),
+    { timeout: 10000 }
+  ).toBe(true);
 
   // Sold-out device has no add-to-cart on its product page.
   await page.getByTestId("product-name-d03").click();

@@ -15,7 +15,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main className="container page">
+      <main id="main" className="container page">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<ProductPage />} />
@@ -30,6 +30,17 @@ export default function App() {
           <Route path="/compare" element={<Compare />} />
         </Routes>
       </main>
+      <footer className="site-footer">
+        <div className="container">
+          <p>
+            Take <span style={{ color: "var(--sea-green)" }}>Ownership</span> —
+            thiết bị tân trang, minh bạch tình trạng.
+          </p>
+          <p className="mono" style={{ opacity: 0.7 }}>
+            Giá bằng VND. Vận chuyển miễn phí từ 500.000 ₫.
+          </p>
+        </div>
+      </footer>
     </>
   );
 }
