@@ -77,13 +77,14 @@ body {
 
 h1, h2, h3, h4 {
   color: var(--midnight);
-  line-height: 1.2;
+  line-height: 1.3;
   margin: 0 0 var(--s3);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
-h2 { font-size: 26px; }
+h2 { font-size: 24px; }
 h3 { font-size: 19px; }
 h4 { font-size: 16px; }
 
@@ -125,23 +126,46 @@ a:hover { color: var(--cerulean-dark); }
   color: var(--sea-mist);
 }
 
+/* ============ app shell — sticky footer ============ */
+html, body, #root {
+  height: 100%;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
 /* ============ layout ============ */
 .container {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 var(--s5);
+  width: 100%;
+  max-width: min(1280px, calc(100% - 48px));
+  margin-inline: auto;    /* logical property: cannot be overridden by margin shorthand */
+  padding-inline: var(--s5);
+  box-sizing: border-box;
+}
+
+.page-wrap {
+  flex: 1;               /* fills remaining height so footer stays at bottom */
+  padding-block: var(--s5) var(--s8);
 }
 
 .page {
-  margin: var(--s5) 0 var(--s8);
+  /* Legacy .page usages inside pages still work; padding-wrap is now on page-wrap. */
   min-height: 60vh;
 }
 
+/* .page-title uses Instrument Sans (Vietnamese-safe), not Instrument Serif.
+   Instrument Serif is reserved for the brand logo and short decorative copy
+   where glyph coverage is not a concern. */
 .page-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 34px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 30px;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  word-break: break-word;
   margin: 0 0 var(--s2);
 }
 
@@ -264,13 +288,18 @@ a:hover { color: var(--cerulean-dark); }
 }
 
 .hero h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(30px, 5vw, 46px);
-  line-height: 1.12;
+  /* Instrument Sans instead of Instrument Serif: full Vietnamese glyph coverage.
+     Instrument Serif's Vietnamese diacritics render as broken glyphs at large sizes. */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
   color: #fff;
   margin: 0 0 var(--s3);
-  max-width: 20ch;
+  max-width: 24ch;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  letter-spacing: -0.01em;
 }
 
 .hero p {
@@ -408,7 +437,7 @@ button:disabled {
 /* ============ product grid ============ */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: var(--s4);
   margin-top: var(--s2);
 }
@@ -566,12 +595,20 @@ button:disabled {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 700;
+  min-width: 0;        /* allow flex child to shrink */
+  width: 100%;
 }
 
 .battery-full .battery-bar {
-  flex: 1;
+  flex: 1 1 0;         /* grow/shrink freely; no min-width floor */
+  min-width: 0;
   height: 10px;
-  min-width: 100%;
+}
+
+/* percentage label must not overflow */
+.battery-full > span:last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* ============ forms ============ */
@@ -700,7 +737,7 @@ tbody tr:hover { background: #f8fbfb; }
 /* ============ cart ============ */
 .cart-layout {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
   gap: var(--s5);
   align-items: start;
 }
@@ -771,7 +808,7 @@ tbody tr:hover { background: #f8fbfb; }
 /* ============ product detail ============ */
 .product-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 360px);
   gap: var(--s6);
   align-items: start;
 }
@@ -1072,8 +1109,9 @@ tbody tr:hover { background: #f8fbfb; }
 }
 
 .compare-advice-panel .advice-title {
-  font-family: var(--font-serif);
-  font-size: 22px;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
   white-space: nowrap;
   color: var(--midnight);
 }
@@ -1108,9 +1146,9 @@ tbody tr:hover { background: #f8fbfb; }
   font-size: 13px;
 }
 
-/* ============ footer ============ */
+/* remove bottom margin so footer connects cleanly */
 .site-footer {
-  margin-top: var(--s8);
+  margin-top: 0;
   background: var(--midnight);
   color: var(--sea-mist);
   padding: var(--s6) 0;
@@ -1128,8 +1166,9 @@ tbody tr:hover { background: #f8fbfb; }
 
 /* ============ responsive ============ */
 @media (max-width: 1024px) {
-  .product-detail { grid-template-columns: 1fr 1fr; }
+  .product-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .buy-box { position: static; }
+  .cart-layout { grid-template-columns: minmax(0, 1fr) 300px; }
 }
 
 @media (max-width: 768px) {
@@ -1139,13 +1178,13 @@ tbody tr:hover { background: #f8fbfb; }
   .cart-summary { position: static; }
   .product-detail { grid-template-columns: 1fr; }
   .compare-layout { grid-template-columns: 1fr; }
-  .page-title { font-size: 28px; }
+  .page-title { font-size: 24px; }
   .header-nav a { padding: var(--s2); font-size: 14px; }
   .site-header .container { flex-wrap: wrap; }
 }
 
 @media (max-width: 480px) {
-  .hero h2 { font-size: 28px; }
+  .hero h2 { font-size: 24px; }
   .hero-facts { gap: var(--s4); }
   .cart-line { flex-wrap: wrap; }
   .cart-line img { width: 64px; height: 48px; }

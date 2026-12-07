@@ -24,9 +24,9 @@ export default defineConfig({
       use: { channel: "chrome", baseURL: "http://localhost:5173" },
     },
     {
-      // visual-check: needs a clean DB (no prior orders).
+      // visual-check and screenshots: need a clean DB (no prior orders).
       name: "isolated",
-      testMatch: ["**/visual-check.spec.ts"],
+      testMatch: ["**/visual-check.spec.ts", "**/visual-screenshots.spec.ts"],
       use: { channel: "chrome", baseURL: "http://localhost:5174" },
     },
   ],
