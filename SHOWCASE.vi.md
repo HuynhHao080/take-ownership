@@ -147,6 +147,8 @@ Lưới hai cột, điều hướng đầy đủ, bộ lọc responsive.
 
 **8/8 tiêu chí bắt buộc. 53/53 bài kiểm thử trong phiên bản thi đấu.**
 
+> *Kết quả trên là tự đánh giá theo tiêu chí trong `docs/requirements.md`. Điểm chính thức do ban giám khảo xác định.*
+
 ### Điểm cộng đã làm
 
 | Tính năng | Điểm | Trạng thái |
@@ -162,6 +164,8 @@ Lưới hai cột, điều hướng đầy đủ, bộ lọc responsive.
 | Tính năng riêng: so sánh thiết bị | +2 | ✅ 4 tiêu chí, highlight cột thắng |
 
 **9/9 bonus. Tối đa 20 điểm cộng.**
+
+> *Kết quả bonus trên là tự đánh giá. Điểm chính thức do ban giám khảo xác định.*
 
 ### Nâng cấp UI sau thi đấu — `enhancement/premium-ui`
 
@@ -371,7 +375,7 @@ Dự án được xây bằng **Kiro** (IDE) với workflow **AgentWorks**. Agen
 
 ## Tác giả
 
-**HuynhHao080** — [github.com/HuynhHao080](https://github.com/HuynhHao080)
+**HuynhHao080** — [github.com/HuynhHao080](https://github.com/HuynhHao080) · [linkedin.com/in/huynhnhuthao](https://www.linkedin.com/in/huynhnhuthao/)
 
 Repository nộp bài: [github.com/HuynhHao080/take-ownership](https://github.com/HuynhHao080/take-ownership)
 

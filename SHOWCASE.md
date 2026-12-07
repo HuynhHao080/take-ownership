@@ -147,6 +147,8 @@ Two-column product grid, full navigation, responsive toolbar.
 
 **All 8/8 mandatory criteria passed. 53/53 tests in the competition edition.**
 
+> *The criteria results above are self-assessed against the rubric in `docs/requirements.md`. Official scores are determined by the event organisers.*
+
 ### Official extras delivered
 
 | Extra | Points | Status |
@@ -162,6 +164,8 @@ Two-column product grid, full navigation, responsive toolbar.
 | Custom feature: device comparison | +2 | ✅ 4-axis scoring, winner highlight |
 
 **All 9/9 bonus items delivered. Maximum 20 bonus points available.**
+
+> *The bonus results above are self-assessed against the rubric in `docs/requirements.md`. Official scores are determined by the event organisers.*
 
 ### Post-competition premium UI — `enhancement/premium-ui`
 
@@ -411,7 +415,7 @@ This project was built using **Kiro** (the IDE) with the **AgentWorks** workflow
 
 ## Author
 
-**HuynhHao080** — [github.com/HuynhHao080](https://github.com/HuynhHao080)
+**HuynhHao080** — [github.com/HuynhHao080](https://github.com/HuynhHao080) · [linkedin.com/in/huynhnhuthao](https://www.linkedin.com/in/huynhnhuthao/)
 
 Submission repository: [github.com/HuynhHao080/take-ownership](https://github.com/HuynhHao080/take-ownership)
 
