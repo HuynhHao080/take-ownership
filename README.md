@@ -1,3 +1,5 @@
+> **Showcase bài nộp:** [SHOWCASE.vi.md](SHOWCASE.vi.md) | **English showcase:** [SHOWCASE.md](SHOWCASE.md)
+
 # Challenge: the Take Ownership web shop in 90 minutes with Kiro
 
 ![Take Ownership Build Challenge, 90 minutes with Kiro, Watch & Build Party Ho Chi Minh City](assets/cover.jpg)

@@ -211,3 +211,10 @@
   - responsive.spec.ts: added hero heading overflow check, product-detail overflow check, new cart layout test
 **Instrument Serif kept for**: site-title (.site-title) only — short Latin brand name, no Vietnamese diacritics
 **Verification**: PENDING external run (sandbox blocks node_modules)
+
+## Final Release: GitHub Showcase
+**Timestamp**: 2026-12-07T12:00:00+07:00
+**User Message**: "FINAL RELEASE — GITHUB SHOWCASE & JUDGE EXPERIENCE. Finalize application (109/109 verified 2026-12-07). Create bilingual README showcase. Screenshot gallery. Mermaid architecture diagrams. Competition timeline. AI-assisted engineering section. Commit UI stabilization then separate docs commit."
+**Agent Reply**: UI stabilization committed as 8d4ea88 (app shell centering, sticky footer, battery overflow fix, duplicate sold-out badge removed, hero copy corrected). Created SHOWCASE.md (English) and SHOWCASE.vi.md (Vietnamese) with hero, gallery, feature matrix, architecture diagrams (system + checkout flow), engineering highlights, getting-started, 90s demo guide, QA section, AI-engineering section, competition timeline, acknowledgements. Added navigation callouts to README.md and README.vi.md without overwriting challenge content. Copied 8 Playwright screenshots to showcase-assets/. SUBMISSION.md, docs/ and seed/ unchanged.
+**Verification**: 109/109 automated tests (Vitest 29, pytest 38, Playwright 42), 30/30 screenshot geometry assertions, visual acceptance approved 2026-12-07. Working tree committed.
+**Context**: Enhancement workflow finalized. main at 5d7ebfe. Push delegated to user.
