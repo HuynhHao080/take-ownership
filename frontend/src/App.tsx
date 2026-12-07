@@ -13,22 +13,24 @@ import Compare from "./pages/Compare";
 
 export default function App() {
   return (
-    <>
+    <div className="app-shell">
       <Header />
-      <main id="main" className="container page">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/product/:id" element={<ProductPage />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/confirmation" element={<Confirmation />} />
-          <Route path="/admin" element={<Navigate to="/admin/products" replace />} />
-          <Route path="/admin/products" element={<AdminProducts />} />
-          <Route path="/admin/orders" element={<AdminOrders />} />
-          <Route path="/admin/overview" element={<AdminOverview />} />
-          <Route path="/lookup" element={<Lookup />} />
-          <Route path="/compare" element={<Compare />} />
-        </Routes>
+      <main id="main" className="page-wrap">
+        <div className="container">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/product/:id" element={<ProductPage />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/confirmation" element={<Confirmation />} />
+            <Route path="/admin" element={<Navigate to="/admin/products" replace />} />
+            <Route path="/admin/products" element={<AdminProducts />} />
+            <Route path="/admin/orders" element={<AdminOrders />} />
+            <Route path="/admin/overview" element={<AdminOverview />} />
+            <Route path="/lookup" element={<Lookup />} />
+            <Route path="/compare" element={<Compare />} />
+          </Routes>
+        </div>
       </main>
       <footer className="site-footer">
         <div className="container">
@@ -41,6 +43,6 @@ export default function App() {
           </p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

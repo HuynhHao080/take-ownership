@@ -72,7 +72,7 @@ export default function Home() {
           </div>
           <div className="hero-fact">
             <strong>10</strong>
-            <span>thiết bị đã kiểm định, sẵn sàng giao</span>
+            <span>thiết bị đã kiểm định, trong kho hoặc theo đặt hàng</span>
           </div>
         </div>
       </section>

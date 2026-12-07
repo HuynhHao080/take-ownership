@@ -34,11 +34,6 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <div className="product-foot">
           <Money value={product.price} />
-          {soldOut && (
-            <span data-testid="sold-out-card" className="sold-out">
-              Sold out
-            </span>
-          )}
         </div>
       </div>
     </div>
